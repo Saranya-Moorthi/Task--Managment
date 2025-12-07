@@ -1,0 +1,14 @@
+[
+  {
+    "id": "comp-1",
+    "name": "TechCorp Solutions",
+    "domain": "techcorp",
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "comp-2",
+    "name": "Digital Dynamics",
+    "domain": "digitaldynamics",
+    "createdAt": "2024-02-20T14:30:00Z"
+  }
+]

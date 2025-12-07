@@ -1,0 +1,56 @@
+[
+  {
+    "id": "feat-1",
+    "releaseId": "rel-1",
+    "name": "Email Login",
+    "description": "User login with email and password",
+    "status": "done",
+    "priority": "high",
+    "createdAt": "2024-01-26T10:00:00Z"
+  },
+  {
+    "id": "feat-2",
+    "releaseId": "rel-1",
+    "name": "User Registration",
+    "description": "New user signup flow",
+    "status": "done",
+    "priority": "high",
+    "createdAt": "2024-01-26T11:00:00Z"
+  },
+  {
+    "id": "feat-3",
+    "releaseId": "rel-2",
+    "name": "Google OAuth",
+    "description": "Sign in with Google",
+    "status": "in_progress",
+    "priority": "medium",
+    "createdAt": "2024-02-21T10:00:00Z"
+  },
+  {
+    "id": "feat-4",
+    "releaseId": "rel-2",
+    "name": "GitHub OAuth",
+    "description": "Sign in with GitHub",
+    "status": "todo",
+    "priority": "medium",
+    "createdAt": "2024-02-21T11:00:00Z"
+  },
+  {
+    "id": "feat-5",
+    "releaseId": "rel-3",
+    "name": "Product Listing",
+    "description": "Display products with pagination",
+    "status": "in_progress",
+    "priority": "high",
+    "createdAt": "2024-01-29T10:00:00Z"
+  },
+  {
+    "id": "feat-6",
+    "releaseId": "rel-3",
+    "name": "Product Search",
+    "description": "Search and filter products",
+    "status": "todo",
+    "priority": "medium",
+    "createdAt": "2024-01-29T11:00:00Z"
+  }
+]

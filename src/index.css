@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Teal Theme with Gradients */
+
+@layer base {
+  :root {
+    --background: 180 20% 98%;
+    --foreground: 178 90% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 178 90% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 178 90% 12%;
+
+    --primary: 178 94% 18%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 178 60% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 178 15% 92%;
+    --muted-foreground: 178 30% 40%;
+
+    --accent: 178 70% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 178 20% 85%;
+    --input: 178 20% 85%;
+    --ring: 178 94% 18%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 178 94% 10%;
+    --sidebar-foreground: 180 20% 95%;
+    --sidebar-primary: 178 94% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 178 70% 20%;
+    --sidebar-accent-foreground: 180 20% 95%;
+    --sidebar-border: 178 70% 18%;
+    --sidebar-ring: 178 94% 18%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Gradient colors */
+    --gradient-start: 178 94% 18%;
+    --gradient-end: 178 70% 30%;
+    --gradient-accent: 160 84% 39%;
+  }
+
+  .dark {
+    --background: 178 50% 6%;
+    --foreground: 180 20% 95%;
+
+    --card: 178 45% 10%;
+    --card-foreground: 180 20% 95%;
+
+    --popover: 178 45% 10%;
+    --popover-foreground: 180 20% 95%;
+
+    --primary: 178 80% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 178 50% 25%;
+    --secondary-foreground: 180 20% 95%;
+
+    --muted: 178 40% 15%;
+    --muted-foreground: 178 20% 60%;
+
+    --accent: 178 60% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 178 40% 18%;
+    --input: 178 40% 18%;
+    --ring: 178 80% 40%;
+
+    --sidebar-background: 178 60% 5%;
+    --sidebar-foreground: 180 20% 95%;
+    --sidebar-primary: 178 80% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 178 50% 15%;
+    --sidebar-accent-foreground: 180 20% 95%;
+    --sidebar-border: 178 40% 12%;
+    --sidebar-ring: 178 80% 40%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --gradient-start: 178 80% 35%;
+    --gradient-end: 178 60% 45%;
+    --gradient-accent: 160 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gradient utilities */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+  }
+
+  .gradient-primary-hover {
+    background: linear-gradient(135deg, hsl(var(--gradient-end)) 0%, hsl(var(--gradient-start)) 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-accent)) 100%);
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted) / 0.3) 100%);
+  }
+
+  .gradient-sidebar {
+    background: linear-gradient(180deg, hsl(var(--sidebar-background)) 0%, hsl(var(--gradient-start) / 0.8) 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .shadow-glow-sm {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.2);
+  }
+}

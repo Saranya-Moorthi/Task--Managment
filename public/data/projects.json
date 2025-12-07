@@ -1,0 +1,29 @@
+[
+  {
+    "id": "proj-1",
+    "companyId": "comp-1",
+    "name": "E-Commerce Platform",
+    "key": "ECP",
+    "description": "Next-generation e-commerce solution",
+    "status": "active",
+    "createdAt": "2024-01-20T10:00:00Z"
+  },
+  {
+    "id": "proj-2",
+    "companyId": "comp-1",
+    "name": "Mobile Banking App",
+    "key": "MBA",
+    "description": "Secure mobile banking application",
+    "status": "active",
+    "createdAt": "2024-02-01T09:00:00Z"
+  },
+  {
+    "id": "proj-3",
+    "companyId": "comp-2",
+    "name": "CRM System",
+    "key": "CRM",
+    "description": "Customer relationship management",
+    "status": "active",
+    "createdAt": "2024-02-25T11:00:00Z"
+  }
+]

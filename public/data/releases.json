@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rel-1",
+    "moduleId": "mod-1",
+    "name": "v1.0.0",
+    "description": "Initial authentication release",
+    "status": "released",
+    "releaseDate": "2024-02-15T00:00:00Z",
+    "createdAt": "2024-01-25T10:00:00Z"
+  },
+  {
+    "id": "rel-2",
+    "moduleId": "mod-1",
+    "name": "v1.1.0",
+    "description": "OAuth integration",
+    "status": "in_progress",
+    "releaseDate": "2024-03-15T00:00:00Z",
+    "createdAt": "2024-02-20T10:00:00Z"
+  },
+  {
+    "id": "rel-3",
+    "moduleId": "mod-2",
+    "name": "v1.0.0",
+    "description": "Basic product catalog",
+    "status": "in_progress",
+    "releaseDate": "2024-03-01T00:00:00Z",
+    "createdAt": "2024-01-28T10:00:00Z"
+  },
+  {
+    "id": "rel-4",
+    "moduleId": "mod-3",
+    "name": "v1.0.0",
+    "description": "Shopping cart MVP",
+    "status": "planned",
+    "releaseDate": "2024-04-01T00:00:00Z",
+    "createdAt": "2024-02-01T10:00:00Z"
+  }
+]

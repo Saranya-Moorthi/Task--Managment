@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mod-1",
+    "projectId": "proj-1",
+    "name": "User Authentication",
+    "description": "Login, registration, and user management",
+    "status": "active",
+    "createdAt": "2024-01-21T10:00:00Z"
+  },
+  {
+    "id": "mod-2",
+    "projectId": "proj-1",
+    "name": "Product Catalog",
+    "description": "Product listing and management",
+    "status": "active",
+    "createdAt": "2024-01-22T10:00:00Z"
+  },
+  {
+    "id": "mod-3",
+    "projectId": "proj-1",
+    "name": "Shopping Cart",
+    "description": "Cart and checkout functionality",
+    "status": "active",
+    "createdAt": "2024-01-23T10:00:00Z"
+  },
+  {
+    "id": "mod-4",
+    "projectId": "proj-2",
+    "name": "Account Management",
+    "description": "Bank account operations",
+    "status": "active",
+    "createdAt": "2024-02-02T09:00:00Z"
+  },
+  {
+    "id": "mod-5",
+    "projectId": "proj-2",
+    "name": "Transactions",
+    "description": "Money transfer and payments",
+    "status": "active",
+    "createdAt": "2024-02-03T09:00:00Z"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "superadmin-1",
+    "companyId": null,
+    "email": "superadmin@taskline.com",
+    "password": "super123",
+    "name": "Super Admin",
+    "role": "superadmin",
+    "avatar": "SA",
+    "createdAt": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "user-1",
+    "companyId": "comp-1",
+    "email": "admin@techcorp.com",
+    "password": "admin123",
+    "name": "John Admin",
+    "role": "admin",
+    "avatar": "JA",
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "user-2",
+    "companyId": "comp-1",
+    "email": "dev@techcorp.com",
+    "password": "dev123",
+    "name": "Sarah Developer",
+    "role": "developer",
+    "avatar": "SD",
+    "createdAt": "2024-01-20T09:00:00Z"
+  },
+  {
+    "id": "user-3",
+    "companyId": "comp-1",
+    "email": "pm@techcorp.com",
+    "password": "pm123",
+    "name": "Mike Manager",
+    "role": "project_manager",
+    "avatar": "MM",
+    "createdAt": "2024-01-22T11:00:00Z"
+  },
+  {
+    "id": "user-4",
+    "companyId": "comp-1",
+    "email": "tester@techcorp.com",
+    "password": "test123",
+    "name": "Lisa Tester",
+    "role": "tester",
+    "avatar": "LT",
+    "createdAt": "2024-01-25T09:00:00Z"
+  },
+  {
+    "id": "user-5",
+    "companyId": "comp-2",
+    "email": "admin@digitaldynamics.com",
+    "password": "admin123",
+    "name": "Emily Admin",
+    "role": "admin",
+    "avatar": "EA",
+    "createdAt": "2024-02-20T14:30:00Z"
+  },
+  {
+    "id": "user-6",
+    "companyId": "comp-2",
+    "email": "dev@digitaldynamics.com",
+    "password": "dev123",
+    "name": "Tom Developer",
+    "role": "developer",
+    "avatar": "TD",
+    "createdAt": "2024-02-22T10:00:00Z"
+  }
+]
