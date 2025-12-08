@@ -19,8 +19,7 @@ import {
   LogOut,
   ChevronDown,
   Building2,
-  Bug,
-  Boxes
+  Bug
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import tasklineLogo from '@/assets/taskline-logo.jpeg';
@@ -49,14 +48,15 @@ const AppLayout = ({ children }: AppLayoutProps) => {
       ];
     }
 
+    // Base items for all users
     const baseItems = [
       { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { path: '/projects', label: 'Projects', icon: FolderKanban },
       { path: '/tasks', label: 'Tasks', icon: CheckSquare },
       { path: '/bugs', label: 'Bug Monitoring', icon: Bug },
-      { path: '/modules', label: 'Modules', icon: Boxes },
     ];
 
+    // Admin-only items
     if (isAdmin) {
       baseItems.push({ path: '/employees', label: 'Employees', icon: Users });
     }

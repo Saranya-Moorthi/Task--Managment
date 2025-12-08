@@ -13,7 +13,6 @@ import TaskBoard from "./pages/TaskBoard";
 import Employees from "./pages/Employees";
 import SuperAdminDashboard from "./pages/SuperAdminDashboard";
 import BugMonitoring from "./pages/BugMonitoring";
-import ModuleAssignment from "./pages/ModuleAssignment";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -73,16 +72,6 @@ const App = () => (
                 <ProtectedRoute>
                   <AppLayout>
                     <BugMonitoring />
-                  </AppLayout>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/modules"
-              element={
-                <ProtectedRoute>
-                  <AppLayout>
-                    <ModuleAssignment />
                   </AppLayout>
                 </ProtectedRoute>
               }

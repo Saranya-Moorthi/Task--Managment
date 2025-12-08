@@ -21,9 +21,12 @@ import {
   Puzzle,
   ChevronRight
 } from 'lucide-react';
+import ProjectCreationDialog from '@/components/ProjectCreationDialog';
+import ModuleCreationDialog from '@/components/ModuleCreationDialog';
+import { toast } from '@/hooks/use-toast';
 
 const Projects = () => {
-  const { company } = useAuth();
+  const { company, user } = useAuth();
   const [projects, setProjects] = useState<Project[]>([]);
   const [modules, setModules] = useState<Module[]>([]);
   const [releases, setReleases] = useState<Release[]>([]);
@@ -31,6 +34,10 @@ const Projects = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showProjectDialog, setShowProjectDialog] = useState(false);
+  const [showModuleDialog, setShowModuleDialog] = useState(false);
+
+  const isAdmin = user?.role === 'admin';
 
   useEffect(() => {
     const fetchData = async () => {
@@ -82,6 +89,42 @@ const Projects = () => {
     }
   };
 
+  const handleCreateProject = (projectData: { name: string; key: string; description: string }) => {
+    if (!company) return;
+    const newProject: Project = {
+      id: `project-${Date.now()}`,
+      companyId: company.id,
+      name: projectData.name,
+      key: projectData.key,
+      description: projectData.description,
+      status: 'active',
+      createdAt: new Date().toISOString(),
+    };
+    setProjects([...projects, newProject]);
+    setSelectedProject(newProject);
+    toast({
+      title: "Project Created",
+      description: `"${projectData.name}" has been created successfully.`,
+    });
+  };
+
+  const handleCreateModule = (moduleData: { name: string; description: string; projectId: string }) => {
+    const newModule: Module = {
+      id: `module-${Date.now()}`,
+      projectId: moduleData.projectId,
+      name: moduleData.name,
+      description: moduleData.description,
+      status: 'active',
+      assigneeId: null,
+      createdAt: new Date().toISOString(),
+    };
+    setModules([...modules, newModule]);
+    toast({
+      title: "Module Added",
+      description: `"${moduleData.name}" has been added to the project.`,
+    });
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -97,9 +140,16 @@ const Projects = () => {
         <div className="p-4 border-b border-border/50">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold">Projects</h2>
-            <Button size="sm" variant="ghost" className="h-8 w-8 p-0">
-              <Plus className="h-4 w-4" />
-            </Button>
+            {isAdmin && (
+              <Button 
+                size="sm" 
+                variant="ghost" 
+                className="h-8 w-8 p-0"
+                onClick={() => setShowProjectDialog(true)}
+              >
+                <Plus className="h-4 w-4" />
+              </Button>
+            )}
           </div>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -163,10 +213,17 @@ const Projects = () => {
                   <Layers className="h-5 w-5 text-primary" />
                   Modules
                 </h2>
-                <Button size="sm" variant="outline" className="gap-2">
-                  <Plus className="h-4 w-4" />
-                  Add Module
-                </Button>
+                {isAdmin && (
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="gap-2"
+                    onClick={() => setShowModuleDialog(true)}
+                  >
+                    <Plus className="h-4 w-4" />
+                    Add Module
+                  </Button>
+                )}
               </div>
 
               <Accordion type="multiple" className="space-y-2">
@@ -222,10 +279,20 @@ const Projects = () => {
                             </div>
                           </div>
                         ))}
+                        {getReleasesByModule(module.id).length === 0 && (
+                          <p className="text-sm text-muted-foreground">No releases yet</p>
+                        )}
                       </div>
                     </AccordionContent>
                   </AccordionItem>
                 ))}
+                {getModulesByProject(selectedProject.id).length === 0 && (
+                  <div className="text-center py-8 text-muted-foreground">
+                    <Layers className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                    <p>No modules yet</p>
+                    {isAdmin && <p className="text-sm">Click "Add Module" to create one</p>}
+                  </div>
+                )}
               </Accordion>
             </div>
           </div>
@@ -235,6 +302,24 @@ const Projects = () => {
           </div>
         )}
       </div>
+
+      {/* Project Creation Dialog */}
+      <ProjectCreationDialog
+        open={showProjectDialog}
+        onClose={() => setShowProjectDialog(false)}
+        onCreateProject={handleCreateProject}
+      />
+
+      {/* Module Creation Dialog */}
+      {selectedProject && (
+        <ModuleCreationDialog
+          open={showModuleDialog}
+          onClose={() => setShowModuleDialog(false)}
+          projectId={selectedProject.id}
+          projectName={selectedProject.name}
+          onCreateModule={handleCreateModule}
+        />
+      )}
     </div>
   );
 };
